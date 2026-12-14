@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { @apply bg-bg text-ink; }
+  body { @apply font-sans text-sm antialiased; }
+  ::selection { @apply bg-accent text-black; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-accent; }
+}
+
+@layer components {
+  .shell { @apply mx-auto w-full max-w-shell px-3.5 sm:px-5 lg:px-8; }
+  .rail { @apply flex gap-3 overflow-x-auto pb-6; scrollbar-width: none; }
+  .rail::-webkit-scrollbar { display: none; }
+  .row-scroll { scrollbar-width: none; }
+  .row-scroll::-webkit-scrollbar { display: none; }
+  .tab { @apply shrink-0 border-b-2 border-transparent px-3 py-2.5 text-[13px] text-muted hover:text-ink; }
+  .tab-on { @apply border-accent text-ink; }
+  .chip { @apply shrink-0 whitespace-nowrap rounded-full border border-line bg-surface px-3 py-1.5 text-xs text-muted hover:text-ink; }
+  .chip-on { @apply border-accent bg-accent-dim text-accent; }
+  .sel { @apply appearance-none rounded-full border border-line bg-surface px-3 py-2 text-xs text-ink outline-none focus:border-[#3a3f4b]; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238b93a3' stroke-width='1.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 11px center; padding-right: 28px; }
+  .btn { @apply inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2.5 text-[12.5px] font-semibold text-ink hover:border-[#3a3f4b]; }
+  .btn-primary { @apply border-accent bg-accent text-[#121212] hover:opacity-90; }
+  .icon-btn { @apply grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line text-muted hover:border-[#3a3f4b] hover:text-ink; }
+  .field label { @apply mb-1.5 block text-xs text-muted; }
+  .field input, .field select { @apply w-full rounded-lg border border-line bg-surface px-3 py-2.5 text-[13px] outline-none focus:border-accent; }
+  .pill { @apply rounded-full border border-line px-2.5 py-1 text-[11px] text-muted; }
+  .sec-h { @apply mb-2.5 text-[13px] uppercase tracking-[0.08em] text-muted; }
+  .note-box { @apply rounded-lg border border-line bg-surface px-3.5 py-3 text-xs leading-relaxed text-muted; }
+  .note-err { @apply rounded-lg border border-[#4a1216] bg-[#22090b] px-3.5 py-3 text-xs text-[#f09aa0]; }
+  .note-warn { @apply rounded-lg border border-[#4a3410] bg-[#241a05] px-3.5 py-3 text-xs text-[#f0c169]; }
+  .note-ok { @apply rounded-lg border border-[#1d4630] bg-[#0f2016] px-3.5 py-3 text-xs text-[#8fdcaa]; }
+}
