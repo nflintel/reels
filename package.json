@@ -1,0 +1,46 @@
+{
+  "dependencies": {
+    "@tanstack/react-query": "^5.59.0",
+    "hls.js": "^1.5.17",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.2"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.11",
+    "@types/express": "^4.17.25",
+    "@types/node": "^26.6.11",
+    "@types/react": "^18.3.5",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "autoprefixer": "^10.4.20",
+    "better-sqlite3": "^12.11.1",
+    "express": "^4.22.3",
+    "postcss": "^8.4.45",
+    "tailwindcss": "^3.4.10",
+    "tsx": "^4.19.0",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.2"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "name": "reel",
+  "private": true,
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "check": "tsc --noEmit && vite build",
+    "dev": "vite",
+    "preview": "vite preview",
+    "start": "vite --host 0.0.0.0 --port 3000",
+    "typecheck": "tsc --noEmit",
+    "dump": "tsx scripts/dump.ts",
+    "dump:movies": "tsx scripts/dump.ts --type movie",
+    "dump:shows": "tsx scripts/dump.ts --type tv",
+    "import": "tsx scripts/import.ts",
+    "import:all": "tsx scripts/import.ts data/movies.ndjson data/shows.ndjson",
+    "dev:api": "tsx server/index.ts"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}
